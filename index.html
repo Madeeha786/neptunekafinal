@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neptune Cypher: Decrypt France Dazes All</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0a0a1a;
+            color: #e0e0ff;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 4px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 3px),
+                radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 4px);
+            background-size: 550px 550px, 350px 350px, 250px 250px;
+            background-position: 0 0, 40px 60px, 130px 270px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #1a63c3, #4a8cff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(26, 99, 195, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a0a0ff;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .mission-brief {
+            background: rgba(16, 16, 40, 0.8);
+            border: 1px solid #2a2a5a;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 20px rgba(70, 70, 150, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-brief::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(to right, #1a63c3, #4a8cff);
+        }
+
+        h2 {
+            color: #4a8cff;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .cypher-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .cypher-input, .cypher-output {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(16, 16, 40, 0.8);
+            border: 1px solid #2a2a5a;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 0 20px rgba(70, 70, 150, 0.2);
+        }
+
+        textarea {
+            width: 100%;
+            height: 150px;
+            background: rgba(10, 10, 25, 0.8);
+            border: 1px solid #3a3a6a;
+            border-radius: 5px;
+            color: #e0e0ff;
+            padding: 15px;
+            font-size: 1.1rem;
+            resize: vertical;
+            margin-bottom: 15px;
+        }
+
+        button {
+            background: linear-gradient(to right, #1a63c3, #4a8cff);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(26, 99, 195, 0.4);
+        }
+
+        .hint-section {
+            background: rgba(16, 16, 40, 0.8);
+            border: 1px solid #2a2a5a;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 20px rgba(70, 70, 150, 0.2);
+        }
+
+        .hint {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(30, 30, 60, 0.5);
+            border-left: 3px solid #4a8cff;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hint:hover {
+            background: rgba(40, 40, 80, 0.7);
+        }
+
+        .hint h3 {
+            color: #a0a0ff;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hint-content {
+            display: none;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #4a8cff;
+        }
+
+        .hint.active .hint-content {
+            display: block;
+        }
+
+        .research-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .research-link {
+            flex: 1;
+            min-width: 200px;
+            background: rgba(30, 30, 60, 0.5);
+            border: 1px solid #3a3a6a;
+            border-radius: 5px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .research-link:hover {
+            background: rgba(40, 40, 80, 0.7);
+            transform: translateY(-3px);
+        }
+
+        .research-link a {
+            color: #4a8cff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .decrypted-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(30, 60, 30, 0.95);
+            border: 2px solid #3a6a3a;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            z-index: 1000;
+            box-shadow: 0 0 50px rgba(74, 140, 255, 0.5);
+            display: none;
+            min-width: 400px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            color: #7070a0;
+            font-size: 0.9rem;
+            border-top: 1px solid #2a2a5a;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(26, 99, 195, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(26, 99, 195, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(26, 99, 195, 0); }
+        }
+
+        .encrypted-text {
+            font-family: 'Courier New', monospace;
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+            text-align: center;
+            padding: 20px;
+            background: rgba(20, 20, 40, 0.7);
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid #3a3a6a;
+        }
+
+        .tool-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px dashed #3a3a6a;
+        }
+
+        .tool-section h3 {
+            color: #a0a0ff;
+            margin-bottom: 15px;
+        }
+
+        .tool-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .tool-controls input {
+            flex: 1;
+            min-width: 150px;
+            padding: 10px;
+            background: rgba(10, 10, 25, 0.8);
+            border: 1px solid #3a3a6a;
+            border-radius: 5px;
+            color: #e0e0ff;
+        }
+
+        .neptune-display {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .neptune-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #1a63c3, #0a2a5a);
+            margin: 0 auto;
+            box-shadow: 0 0 30px #4a8cff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .neptune-circle::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 20%;
+            background: rgba(74, 140, 255, 0.3);
+            top: 30%;
+            left: 0;
+            border-radius: 50%;
+        }
+
+        .neptune-circle::after {
+            content: "";
+            position: absolute;
+            width: 50%;
+            height: 10%;
+            background: rgba(255, 255, 255, 0.2);
+            top: 40%;
+            left: 25%;
+            border-radius: 50%;
+        }
+
+        .neptune-facts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .fact-card {
+            flex: 1;
+            min-width: 200px;
+            background: rgba(30, 30, 80, 0.5);
+            border: 1px solid #3a3a8a;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .fact-card h4 {
+            color: #4a8cff;
+            margin-bottom: 10px;
+        }
+
+        .step-by-step {
+            background: rgba(30, 30, 80, 0.3);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid #3a3a8a;
+        }
+
+        .step {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #4a8cff;
+        }
+
+        .step:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: #4a8cff;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        /* New layout styles */
+        .decryption-area {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .tools-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .caesar-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .quick-tools {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .decryption-container {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .tools-column {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(16, 16, 40, 0.8);
+            border: 1px solid #2a2a5a;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 0 20px rgba(70, 70, 150, 0.2);
+        }
+
+        .output-column {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(16, 16, 40, 0.8);
+            border: 1px solid #2a2a5a;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 0 20px rgba(70, 70, 150, 0.2);
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(180, 60, 60, 0.95);
+            border: 2px solid #ff6b6b;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            z-index: 1000;
+            box-shadow: 0 0 30px rgba(255, 107, 107, 0.5);
+            display: none;
+            min-width: 300px;
+            backdrop-filter: blur(10px);
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                top: -100px;
+                opacity: 0;
+            }
+            to {
+                top: 20px;
+                opacity: 1;
+            }
+        }
+
+        .close-notification {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <div class="container">
+        <header>
+            <h1>NEPTUNE CYPHER</h1>
+            <p class="subtitle">Decrypt the celestial message using Neptune's secrets</p>
+        </header>
+        
+        <section class="mission-brief">
+            <h2>Mission Briefing</h2>
+            <p>Deep space probes have detected an anomalous signal originating from the vicinity of Neptune. The signal appears to be an encrypted message with patterns that correlate to Neptune's orbital characteristics.</p>
+            <p>Our analysis suggests the encryption uses Neptune's position in the solar system, its unique orbital properties, and mythological associations. Follow the hints to decrypt the message.</p>
+            
+            <div class="neptune-display">
+                <div class="neptune-circle"></div>
+                <h3>Planet Neptune - The Blue Giant</h3>
+            </div>
+            
+            <div class="encrypted-text" id="encryptedMessage">
+                <!-- Encrypted message will be inserted here by JavaScript -->
+            </div>
+
+            <div class="step-by-step">
+                <h3>How to Solve This Cypher</h3>
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <strong>Research Neptune's key characteristics</strong> - Position, moons, and orbital properties
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <strong>Follow the hints in order</strong> - Each hint reveals part of the decryption process
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <strong>Use the decryption tools</strong> - Apply the techniques revealed in the hints
+                </div>
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <strong>Check your solution</strong> 
+                </div>
+            </div>
+        </section>
+        
+        <div class="decryption-container">
+            <div class="tools-column">
+                <h2>Decryption Tools</h2>
+                <div class="tool-section">
+                    <div class="tool-controls">
+                        <input type="number" id="caesarShift" placeholder="Caesar Shift Key" min="0" max="25">
+                        <button id="applyCaesar">Apply Caesar</button>
+                    </div>
+                    <div class="tool-controls">
+                        <button id="reverseBtn">Reverse Text</button>
+                        <button id="atbashBtn">Atbash Cypher</button>
+                        <button id="resetBtn">Reset to Original</button>
+                    </div>
+                </div>
+                
+                <div class="neptune-facts">
+                    <div class="fact-card">
+                        <h4>Position from Sun</h4>
+                        <p>8th Planet</p>
+                    </div>
+                    <div class="fact-card">
+                        <h4>Largest Moon</h4>
+                        <p>Triton</p>
+                    </div>
+                    <div class="fact-card">
+                        <h4>Orbital Period</h4>
+                        <p>164.8 Years</p>
+                    </div>
+                </div>
+                
+                <p>These facts contain clues to the decryption keys. Pay attention to numbers and special properties.</p>
+            </div>
+            
+            <div class="output-column">
+                <h2>Your Decryption</h2>
+                <textarea id="decryptedText" placeholder="Your decrypted text will appear here as you work..."></textarea>
+                <div>
+                    <button id="checkBtn" class="pulse">Check Solution</button>
+                </div>
+            </div>
+        </div>
+        
+        <section class="hint-section">
+            <h2>Decryption Hints (Click to Reveal)</h2>
+            
+            <div class="hint" id="hint1">
+                <h3>Hint #1: The Wayward Moon <span class="hint-toggle">+</span></h3>
+                <div class="hint-content">
+                    <p>Neptune's largest companion dances against the current, moving contrary to the flow of its host. Sometimes the path forward begins by looking backward.</p>
+                </div>
+            </div>
+            
+            <div class="hint" id="hint2">
+                <h3>Hint #2: Neptune's Position <span class="hint-toggle">+</span></h3>
+                <div class="hint-content">
+                    <p>In the celestial procession, Neptune holds the eighth position. Ancient ciphers often honor numerical positions - consider what shift this might suggest in the dance of letters.</p>
+                </div>
+            </div>
+            
+            <div class="hint" id="hint3">
+                <h3>Hint #3: The Reflection <span class="hint-toggle">+</span></h3>
+                <div class="hint-content">
+                    <p>The sea god's domain reflects all that enters it, turning reality into its inverse. What appears as first may be last, and what seems high may be low in his watery realm.</p>
+                </div>
+            </div>
+            
+            <div class="hint" id="hint4">
+                <h3>Hint #4: The Celestial Sequence <span class="hint-toggle">+</span></h3>
+                <div class="hint-content">
+                    <p>The decryption follows Neptune's natural order: first the retrograde motion, then the positional shift, finally the reflective transformation. Each step reveals more of the hidden message.</p>
+                </div>
+            </div>
+            
+            <div class="research-links">
+                <div class="research-link">
+                    <a href="https://en.wikipedia.org/wiki/Neptune" target="_blank">Neptune Planet Facts</a>
+                </div>
+                <div class="research-link">
+                    <a href="https://en.wikipedia.org/wiki/Triton_(moon)" target="_blank">Triton's Retrograde Orbit</a>
+                </div>
+                <div class="research-link">
+                    <a href="https://en.wikipedia.org/wiki/Atbash" target="_blank">Atbash Cypher</a>
+                </div>
+                <div class="research-link">
+                    <a href="https://en.wikipedia.org/wiki/Caesar_cipher" target="_blank">Caesar Cypher</a>
+                </div>
+            </div>
+        </section>
+        
+        <div id="successMessage" class="decrypted-message">
+            <h2>CONGRATULATIONS!</h2>
+            <p>You've successfully decrypted the message:</p>
+            <p id="finalMessage" style="font-size: 1.5rem; font-weight: bold; margin: 15px 0;">FRANCE DAZES ALL</p>
+            <p>The secrets of Neptune are now revealed!</p>
+            <button onclick="document.getElementById('successMessage').style.display='none'" style="margin-top: 15px;">Close</button>
+        </div>
+        
+        <div id="errorNotification" class="notification">
+            <button class="close-notification" onclick="document.getElementById('errorNotification').style.display='none'">×</button>
+            <h3>Not Quite Right</h3>
+            <p>Try following the hints in order - they'll guide you through the decryption process step by step.</p>
+        </div>
+        
+        <footer>
+            <p>Neptune Cypher Challenge • Follow the hints to decrypt the message</p>
+        </footer>
+    </div>
+
+    <script>
+        // Create twinkling stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            star.style.width = Math.random() * 2 + 'px';
+            star.style.height = star.style.width;
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animation = `twinkle ${Math.random() * 5 + 3}s infinite ${Math.random() * 5}s`;
+            starsContainer.appendChild(star);
+        }
+
+        // Encrypted message (combination of cyphers related to Neptune)
+        // Original: "France dazes all"
+        // Step 1: Atbash cypher -> Uizmzv wzavh zoo
+        // Step 2: Caesar shift by 8 (Neptune's position) -> Cqautd dihwp hww
+        // Step 3: Reverse -> wwh pwhid dtuaqC
+        const encryptedMessage = "GGR ZNSRO NP ERAM";
+        document.getElementById('encryptedMessage').textContent = encryptedMessage;
+
+        // Store the current working text
+        let workingText = encryptedMessage;
+
+        // Update the working text area
+        function updateWorkingText() {
+            document.getElementById('decryptedText').value = workingText;
+        }
+
+        // Initialize
+        updateWorkingText();
+
+        // Make hints interactive
+        document.querySelectorAll('.hint').forEach(hint => {
+            hint.addEventListener('click', function() {
+                this.classList.toggle('active');
+                const toggle = this.querySelector('.hint-toggle');
+                toggle.textContent = this.classList.contains('active') ? '−' : '+';
+            });
+        });
+
+        // Caesar cypher function
+        function caesarCypher(text, shift) {
+            let result = '';
+            for (let i = 0; i < text.length; i++) {
+                let char = text[i];
+                if (char.match(/[a-z]/i)) {
+                    const code = text.charCodeAt(i);
+                    if (code >= 65 && code <= 90) {
+                        char = String.fromCharCode(((code - 65 + shift) % 26) + 65);
+                    } else if (code >= 97 && code <= 122) {
+                        char = String.fromCharCode(((code - 97 + shift) % 26) + 97);
+                    }
+                }
+                result += char;
+            }
+            return result;
+        }
+
+        // Atbash cypher function
+        function atbashCypher(text) {
+            let result = '';
+            for (let i = 0; i < text.length; i++) {
+                let char = text[i];
+                if (char.match(/[a-z]/i)) {
+                    const code = text.charCodeAt(i);
+                    if (code >= 65 && code <= 90) {
+                        char = String.fromCharCode(90 - (code - 65));
+                    } else if (code >= 97 && code <= 122) {
+                        char = String.fromCharCode(122 - (code - 97));
+                    }
+                }
+                result += char;
+            }
+            return result;
+        }
+
+        // Reverse text function
+        function reverseText(text) {
+            return text.split('').reverse().join('');
+        }
+
+        // Apply Caesar cypher
+        document.getElementById('applyCaesar').addEventListener('click', function() {
+            const shift = parseInt(document.getElementById('caesarShift').value) || 0;
+            workingText = caesarCypher(workingText, shift);
+            updateWorkingText();
+        });
+
+        // Apply reverse
+        document.getElementById('reverseBtn').addEventListener('click', function() {
+            workingText = reverseText(workingText);
+            updateWorkingText();
+        });
+
+        // Apply Atbash
+        document.getElementById('atbashBtn').addEventListener('click', function() {
+            workingText = atbashCypher(workingText);
+            updateWorkingText();
+        });
+
+        // Reset to original encrypted message
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            workingText = encryptedMessage;
+            updateWorkingText();
+        });
+
+        // Check solution
+        document.getElementById('checkBtn').addEventListener('click', function() {
+            const decrypted = document.getElementById('decryptedText').value.trim();
+            
+            if (decrypted.toLowerCase() === "fran ce dazes all") {
+                document.getElementById('successMessage').style.display = 'block';
+                
+                // Add celebration effect
+                for (let i = 0; i < 50; i++) {
+                    setTimeout(() => {
+                        const star = document.createElement('div');
+                        star.classList.add('star');
+                        star.style.width = Math.random() * 4 + 'px';
+                        star.style.height = star.style.width;
+                        star.style.left = Math.random() * 100 + '%';
+                        star.style.top = Math.random() * 100 + '%';
+                        star.style.animation = `twinkle ${Math.random() * 3 + 1}s ease-out`;
+                        star.style.backgroundColor = i % 2 === 0 ? '#1a63c3' : '#4a8cff';
+                        document.body.appendChild(star);
+                        
+                        setTimeout(() => {
+                            star.remove();
+                        }, 3000);
+                    }, i * 100);
+                }
+            } else {
+                document.getElementById('errorNotification').style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById('errorNotification').style.display = 'none';
+                }, 5000);
+            }
+        });
+
+        // Add some interactive elements to the Neptune display
+        const neptuneCircle = document.querySelector('.neptune-circle');
+        neptuneCircle.addEventListener('mouseover', function() {
+            this.style.transform = 'scale(1.05)';
+            this.style.transition = 'transform 0.3s ease';
+        });
+        
+        neptuneCircle.addEventListener('mouseout', function() {
+            this.style.transform = 'scale(1)';
+        });
+    </script>
+</body>
+</html>
